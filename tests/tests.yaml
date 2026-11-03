@@ -10,11 +10,6 @@ gate_bundles:
 
 dev_bundles:
   - jammy-bobcat
-  - mantic-bobcat
-
-tests_options:
-  force_deploy:
-    - mantic-bobcat
 
 # functest-run-suite --smoke ...
 # functest-deploy --bundle /path/to/smoke/bundle
