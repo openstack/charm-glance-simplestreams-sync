@@ -10,11 +10,7 @@ gate_bundles:
 
 dev_bundles:
   - jammy-antelope
-  - lunar-antelope
 
-tests_options:
-  force_deploy:
-    - lunar-antelope
 
 # functest-run-suite --smoke ...
 # functest-deploy --bundle /path/to/smoke/bundle
