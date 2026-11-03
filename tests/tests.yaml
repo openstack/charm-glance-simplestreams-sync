@@ -7,7 +7,6 @@ comment:
 # functest-deploy --bundle /path/to/gate/bundle
 gate_bundles:
   - focal-xena
-  - impish-xena
 
 dev_bundles:
   - focal-yoga
@@ -15,7 +14,6 @@ dev_bundles:
 
 tests_options:
   force_deploy:
-    - impish-xena
     - jammy-yoga
 
 # functest-run-suite --smoke ...
