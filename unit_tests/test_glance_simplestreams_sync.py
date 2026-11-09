@@ -17,6 +17,7 @@ limitations under the License.
 '''
 
 import files.glance_simplestreams_sync as gss
+import subprocess
 import unittest.mock as mock
 import unittest
 
@@ -371,6 +372,51 @@ JUJU_CONTEXT_ID=glance-simplestreams-sync/0-run-commands-3325280900519425661
             ' the catalog'
         )
         _status_set.reset_mock()
+
+    @mock.patch('files.glance_simplestreams_sync.time.sleep')
+    @mock.patch('files.glance_simplestreams_sync.do_sync')
+    def test_do_sync_with_retries(self, do_sync, sleep):
+        do_sync.side_effect = [
+            subprocess.CalledProcessError(1, ['sync']),
+            None,
+        ]
+        charm_conf = {
+            'resync_attempts_after_failure': 2,
+            'resync_interval_after_failure': 3,
+        }
+        ksc = mock.MagicMock()
+
+        gss.do_sync_with_retries(ksc, charm_conf)
+
+        self.assertEqual(do_sync.call_count, 2)
+        sleep.assert_called_once_with(180)
+
+    @mock.patch('files.glance_simplestreams_sync.time.sleep')
+    @mock.patch('files.glance_simplestreams_sync.do_sync')
+    def test_do_sync_retries_disabled(self, do_sync, sleep):
+        ksc = mock.MagicMock()
+
+        gss.do_sync_with_retries(ksc, {})
+
+        do_sync.assert_called_once_with(ksc, {})
+        sleep.assert_not_called()
+
+    @mock.patch('files.glance_simplestreams_sync.time.sleep')
+    @mock.patch('files.glance_simplestreams_sync.do_sync')
+    def test_do_sync_retries_exhausted(self, do_sync, sleep):
+        do_sync.side_effect = subprocess.CalledProcessError(1, ['sync'])
+        charm_conf = {
+            'resync_attempts_after_failure': 2,
+            'resync_interval_after_failure': 3,
+        }
+        ksc = mock.MagicMock()
+
+        with self.assertRaises(subprocess.CalledProcessError):
+            gss.do_sync_with_retries(ksc, charm_conf)
+
+        self.assertEqual(do_sync.call_count, 3)
+        self.assertEqual(
+            sleep.call_args_list, [mock.call(180), mock.call(180)])
 
     def test_is_object_store_present(self):
 

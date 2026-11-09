@@ -31,6 +31,17 @@ options:
     type: string
     default: "daily"
     description: "cron job frequency - one of ['hourly', 'daily', 'weekly']"
+  resync_attempts_after_failure:
+    type: int
+    default: 0
+    description: >
+      Number of additional sync attempts after a failed sync. A value of 0
+      disables retries.
+  resync_interval_after_failure:
+    type: int
+    default: 5
+    description: >
+      Number of minutes to wait between sync attempts after a failure.
   region:
     type: string
     default: "RegionOne"

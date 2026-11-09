@@ -5,6 +5,8 @@ name_prefix: {{ name_prefix }}
 visibility: {{ visibility }}
 use_swift: {{ use_swift }}
 ignore_proxy_for_object_store: {{ ignore_proxy_for_object_store }}
+resync_attempts_after_failure: {{ resync_attempts_after_failure }}
+resync_interval_after_failure: {{ resync_interval_after_failure }}
 region: {{ region }}
 cloud_name: {{ cloud_name }}
 content_id_template: {{ content_id_template }}

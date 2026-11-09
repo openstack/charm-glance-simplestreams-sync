@@ -569,6 +569,24 @@ def is_object_store_present(ksc, region_name):
     return len(get_object_store_endpoints(ksc, region_name)) > 0
 
 
+def do_sync_with_retries(ksc, charm_conf):
+    retry_count = charm_conf.get('resync_attempts_after_failure', 0)
+    retry_interval = charm_conf.get('resync_interval_after_failure', 5)
+
+    for attempt in range(retry_count + 1):
+        try:
+            do_sync(ksc, charm_conf)
+            return
+        except subprocess.CalledProcessError:
+            if attempt == retry_count:
+                raise
+            log.exception("Exception during syncing:")
+            log.info(
+                "Retrying image sync in {} minutes (attempt {} of {}).".format(
+                    retry_interval, attempt + 1, retry_count))
+            time.sleep(retry_interval * 60)
+
+
 def main():
 
     log.info("glance-simplestreams-sync started.")
@@ -617,7 +635,7 @@ def main():
         log.info("Beginning image sync")
         status_set('maintenance', 'Synchronising images')
 
-        do_sync(ksc, charm_conf)
+        do_sync_with_retries(ksc, charm_conf)
         set_active_status(is_object_store_present_and_used)
 
         # If this is an initial per-minute sync attempt, delete it on success.

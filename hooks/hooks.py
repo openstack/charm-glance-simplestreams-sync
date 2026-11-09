@@ -187,6 +187,10 @@ class MirrorsConfigServiceContext(OSContextGenerator):
                     use_swift=config['use_swift'],
                     ignore_proxy_for_object_store=config[
                         'ignore_proxy_for_object_store'],
+                    resync_attempts_after_failure=config[
+                        'resync_attempts_after_failure'],
+                    resync_interval_after_failure=config[
+                        'resync_interval_after_failure'],
                     region=config['region'],
                     cloud_name=config['cloud_name'],
                     user_agent=config['user_agent'],
