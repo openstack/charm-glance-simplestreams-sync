@@ -13,13 +13,9 @@ requests>=2.18.4
 
 stestr>=2.2.0
 
-# Dependency of stestr. Workaround for
-# https://github.com/mtreinish/stestr/issues/145
-cliff<3.0.0
-
 coverage>=4.5.2
 pyudev              # for ceph-* charm unit tests (need to fix the ceph-* charm unit tests/mocking)
-git+https://github.com/openstack-charmers/zaza.git@stable/caracal#egg=zaza
+zaza==2024.*
 git+https://github.com/openstack-charmers/zaza-openstack-tests.git@stable/caracal#egg=zaza.openstack
 
 # Needed for charm-glance:
@@ -27,3 +23,6 @@ git+https://opendev.org/openstack/tempest.git#egg=tempest
 
 croniter            # needed for charm-rabbitmq-server unit tests
 psutil
+setuptools<82.0.0
+git+https://github.com/juju/charm-tools.git
+flake8==7.1.1
